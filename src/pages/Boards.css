@@ -1,0 +1,57 @@
+.board-container {
+  height: 100vh;
+  width: 100vw;
+  background: #e6f0ff; /* azul muy suave */
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* centra todo */
+}
+
+.board-title {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #003366;            /* azul profesional */
+}
+
+.content {
+  display: flex;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.kanban {
+  display: flex;
+  justify-content: center;   /* centra horizontalmente */
+  gap: 30px;                 /* separación entre columnas */
+  width: 90%;                /* ocupa 90% del ancho de la pantalla */
+}
+
+.column {
+  background: #cfe2ff;       /* azul claro bonito */
+  padding: 20px;
+  width: 30%;                /* columnas más anchas */
+  min-height: 70vh;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.column h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;       /* más grande */
+  color: #002855;        /* azul más elegante */
+  font-weight: 900;      /* texto más fuerte */
+  text-decoration: underline;  /* subrayado */
+  text-underline-offset: 6px;  /* separa el subrayado para que quede bonito */
+}
+
+
+
+.cards {
+  flex-grow: 1;              /* ocupa el espacio restante */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
