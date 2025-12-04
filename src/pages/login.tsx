@@ -23,17 +23,37 @@ const Login: React.FC = () => {
 
 
   // Función que se ejecuta cuando el usuario envía el formulario
-  const handleLogin = (e: React.FormEvent) => {
+  // 🔵 Ahora es ASÍNCRONA porque llamará al backend para obtener un JWT
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault(); // Evita que la página se recargue por defecto
 
-    // Actualmente solo mostramos los datos en consola
-    // Más adelante aquí se enviará la petición al backend (FastAPI)
-    console.log("Email:", email);
-    console.log("Password:", password);
+    try {
+      // 🔵 Petición al backend (aunque aún no exista)
+      const response = await fetch("http://localhost:8000/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
 
-    // 🔵 Redirige al usuario a la página del tablero
-    // (En el futuro solo debe navegar si el backend valida las credenciales correctamente)
-    navigate("/boards");
+      const data = await response.json();
+
+      // Si el backend responde con error → mostramos mensaje
+      if (!response.ok) {
+        alert(data.detail || "Error en el login");
+        return;
+      }
+
+      // 🔵 Guardamos el token y el nombre de usuario en localStorage
+      localStorage.setItem("token", data.access_token);
+      localStorage.setItem("user_name", data.user_name);
+
+      // 🔵 Redirige al usuario a la página del tablero
+      navigate("/boards");
+
+    } catch (error) {
+      // Si no se puede conectar con el backend (apagado / no existe todavía)
+      alert("No se pudo conectar con el servidor");
+    }
   };
 
 

@@ -9,6 +9,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 // Importación de las páginas principales
 import Login from "./pages/login";   // Página de inicio de sesión
 import Boards from "./pages/Boards"; // Página del tablero (vista protegida)
+import ProtectedRoute from "./components/ProtectedRoute";
 
 // Importación de estilos globales
 import "./index.css";
@@ -17,15 +18,20 @@ import "./index.css";
 // ReactDOM.createRoot monta la app dentro del elemento HTML con id="root".
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    {/* StrictMode ayuda a detectar errores y buenas prácticas durante el desarrollo */}
     <BrowserRouter>
-      {/* Sistema de rutas de la aplicación */}
       <Routes>
-        {/* Ruta raíz: muestra la pantalla de login */}
+        {/* Página pública */}
         <Route path="/" element={<Login />} />
 
-        {/* Ruta del tablero: se mostrará tras iniciar sesión correctamente */}
-        <Route path="/boards" element={<Boards />} />
+        {/* Página protegida */}
+        <Route
+          path="/boards"
+          element={
+            <ProtectedRoute>
+              <Boards />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>
